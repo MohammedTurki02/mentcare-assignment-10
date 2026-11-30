@@ -21,7 +21,7 @@ bool isDomainChar(char c)
     return isLetterOrDigit(c) || c == '.' || c == '-';
 }
 
-// نرجع موضع @ إذا ظهرت مرة واحدة، وإلا نرجع -1.
+// نرجع مكان @ إذا ظهرت مرة واحدة. في باقي الحالات نرجع -1.
 int findSingleAt(const char email[])
 {
     int position = -1;
@@ -36,7 +36,7 @@ int findSingleAt(const char email[])
     return position;
 }
 
-// نفحص المحارف من بداية الجزء وحتى ما قبل نهايته.
+// نفحص المحارف من بداية الجزء إلى ما قبل نهايته.
 bool isValidPart(const char email[], int start, int end, bool isDomain)
 {
     if (start >= end || email[start] == '.' || email[end - 1] == '.') {
@@ -65,7 +65,7 @@ bool isValidPart(const char email[], int start, int end, bool isDomain)
     return true;
 }
 
-// آخر جزء من النطاق يأتي بعد النقطة الأخيرة.
+// نحسب طول الجزء اللي يجي بعد آخر نقطة في النطاق.
 bool hasValidTld(const char email[], int domainStart, int end)
 {
     int lastDot = -1;
@@ -88,11 +88,13 @@ bool isValidEmail(const char email[])
         return false;
     }
 
+    // الرمز '\0' يحدد نهاية النص.
     int length = 0;
     while (email[length] != '\0') {
         length++;
     }
 
+    // نفحص الجزء قبل @ وبعدها.
     if (!isValidPart(email, 0, at, false)) {
         return false;
     }
@@ -105,7 +107,7 @@ bool isValidEmail(const char email[])
 int passed = 0;
 int failed = 0;
 
-// نعرض اسم الحالة ومدخلها، ثم نقارن النتيجة الفعلية بالمتوقعة.
+// نشغّل حالة واحدة ونطبع النتيجة المتوقعة والفعلية.
 void check(const char name[], const char input[], bool expected)
 {
     bool actual = isValidEmail(input);
@@ -123,6 +125,7 @@ void check(const char name[], const char input[], bool expected)
     } else {
         cout << '"';
         for (int i = 0; input[i] != '\0'; i++) {
+            // نعرض رمز السطر الجديد في نفس سطر الاختبار.
             if (input[i] == '\n') {
                 cout << "\\n";
             } else {
@@ -131,11 +134,13 @@ void check(const char name[], const char input[], bool expected)
         }
         cout << '"';
     }
-    cout << " | expected: " << expected << " | actual: " << actual << endl;
+    cout << " | expected: " << expected
+         << " | actual: " << actual << endl;
 }
 
 int main()
 {
+    // نطبع القيم المنطقية بصيغة true وfalse.
     cout << boolalpha;
 
     // المجموعة الأولى: عنوان صحيح.
@@ -145,7 +150,7 @@ int main()
     check("T2 empty address", "", false);
     check("T3 missing @", "patientmentcare.ly", false);
 
-    // المجموعة الثالثة: عدد علامات @ والجزء المحلي والنطاق.
+    // المجموعة الثالثة: علامة @ والجزآن قبلها وبعدها.
     check("T4 two @ symbols", "patient@x@mentcare.ly", false);
     check("T5 empty local part", "@mentcare.ly", false);
     check("T6 empty domain", "patient@", false);
@@ -157,7 +162,7 @@ int main()
     check("T10 consecutive domain dots", "patient@mentcare..ly", false);
     check("T11 short TLD", "patient@mentcare.l", false);
 
-    // المجموعة الخامسة: المحارف المسموحة ومواقع النقاط.
+    // المجموعة الخامسة: المحارف ومواقع النقاط قبل علامة @.
     check("T12 space in address", "dr sara@mentcare.ly", false);
     check("T13 illegal character", "dr#sara@mentcare.ly", false);
     check("T14 leading local dot", ".dr.sara@mentcare.ly", false);
@@ -166,7 +171,7 @@ int main()
     check("T17 valid complex email", "dr.sara_ali+1@clinic-1.mentcare.ly", true);
     check("T18 percent in local part", "dr%sara@mentcare.ly", true);
 
-    // حالات إضافية من الاختبارات السابقة.
+    // حالات إضافية.
     check("T19 null input", nullptr, false);
     check("T20 leading domain hyphen", "patient@-mentcare.ly", false);
     check("T21 trailing domain hyphen", "patient@mentcare-.ly", false);

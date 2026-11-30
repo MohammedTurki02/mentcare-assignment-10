@@ -4,12 +4,12 @@
 
 ## تشغيل الاختبارات
 
-افتح مجلد المشروع في VS Code. تأكد من توفر مترجم `g++` في `PATH`، ثم اضغط **Ctrl+Shift+B** لبناء الملفين وتشغيل الاختبارات. يمكنك أيضاً اختيار `Run email tests` من قائمة `Tasks: Run Task`.
+افتح مجلد المشروع في VS Code. تأكد من توفر مترجم `g++` في `PATH`، ثم اضغط **Ctrl+Shift+B** لبناء `main.cpp` وتشغيل الاختبارات. يمكنك أيضاً اختيار `Run email tests` من قائمة `Tasks: Run Task`.
 
 يمكنك أيضاً بناء المشروع من الطرفية داخل المجلد.
 
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror email_validator.cpp tests.cpp -o email-tests
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror main.cpp -o email-tests
 ./email-tests
 ```
 
@@ -17,10 +17,11 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror email_validator.cpp tests.cpp -o
 
 ### أخطاء التشغيل في VS Code
 
-- `undefined reference to isValidEmail` أو `undefined reference to main`: جرى بناء ملف واحد. افتح مجلد المشروع بالكامل واضغط **Ctrl+Shift+B**. زر تشغيل الملف المفتوح قد يبني ملفاً واحداً.
 - `g++ is not recognized` أو `g++ not found`: تأكد أن أمر `g++ --version` يعمل من طرفية VS Code.
 - بعد التشغيل الناجح تظهر النتيجة `21 passed, 0 failed`.
 
 ## التشغيل في Code::Blocks
 
-فك ضغط المشروع وافتح ملف `Mentcare.cbp` من **File → Open**. اضغط **F9** لاختيار **Build and Run** وبناء الملفين معاً باستخدام GNU GCC Compiler. تظهر النتيجة `21 passed, 0 failed`.
+فك ضغط المشروع وافتح ملف `Mentcare.cbp` من **File → Open**. اضغط **F9** لاختيار **Build and Run** وبناء `main.cpp` باستخدام GNU GCC Compiler. تظهر النتيجة `21 passed, 0 failed`.
+
+كل الكود في `main.cpp`. يعرض البرنامج المدخل والنتيجة المتوقعة والفعلية لكل حالة، ثم يطبع ملخص النجاح والفشل. يمكنك أيضاً فتح الملف وحده في Code::Blocks وبناؤه مباشرة.

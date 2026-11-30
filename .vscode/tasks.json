@@ -6,10 +6,10 @@
             "type": "process",
             "command": "g++",
             "args": ["-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
-                "email_validator.cpp", "tests.cpp", "-o", "email-tests"],
+                "main.cpp", "-o", "email-tests"],
             "windows": {
                 "args": ["-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
-                    "email_validator.cpp", "tests.cpp", "-o", "email-tests.exe"]
+                    "main.cpp", "-o", "email-tests.exe"]
             },
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$gcc"]

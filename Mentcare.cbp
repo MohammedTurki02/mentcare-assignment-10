@@ -18,8 +18,6 @@
             <Add option="-Wextra" />
             <Add option="-Wpedantic" />
         </Compiler>
-        <Unit filename="email_validator.cpp" />
-        <Unit filename="email_validator.hpp" />
-        <Unit filename="tests.cpp" />
+        <Unit filename="main.cpp" />
     </Project>
 </CodeBlocks_project_file>

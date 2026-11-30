@@ -4,7 +4,7 @@
 
 ## تشغيل الاختبارات
 
-افتح مجلد المشروع في VS Code. تأكد من توفر مترجم `g++` في `PATH`، ثم اختر `Tasks: Run Task` من لوحة الأوامر واختر `Run email tests`.
+افتح مجلد المشروع في VS Code. تأكد من توفر مترجم `g++` في `PATH`، ثم اضغط **Ctrl+Shift+B** لبناء الملفين وتشغيل الاختبارات. يمكنك أيضاً اختيار `Run email tests` من قائمة `Tasks: Run Task`.
 
 يمكنك أيضاً بناء المشروع من الطرفية داخل المجلد.
 
@@ -14,3 +14,9 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror email_validator.cpp tests.cpp -o
 ```
 
 في Windows استخدم `-o email-tests.exe` ثم شغّل `.\email-tests.exe` في PowerShell.
+
+### أخطاء التشغيل في VS Code
+
+- `undefined reference to isValidEmail` أو `undefined reference to main`: جرى بناء ملف واحد. افتح مجلد المشروع بالكامل واضغط **Ctrl+Shift+B**. زر تشغيل الملف المفتوح قد يبني ملفاً واحداً.
+- `g++ is not recognized` أو `g++ not found`: تأكد أن أمر `g++ --version` يعمل من طرفية VS Code.
+- بعد التشغيل الناجح تظهر النتيجة `21 passed, 0 failed`.

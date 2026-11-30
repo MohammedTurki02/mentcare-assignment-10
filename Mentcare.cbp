@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+    <FileVersion major="1" minor="6" />
+    <Project>
+        <Option title="Mentcare Email Tests" />
+        <Option compiler="gcc" />
+        <Build>
+            <Target title="Tests">
+                <Option output="bin/email-tests" prefix_auto="1" extension_auto="1" />
+                <Option object_output="obj/" />
+                <Option type="1" />
+                <Option compiler="gcc" />
+            </Target>
+        </Build>
+        <Compiler>
+            <Add option="-std=c++17" />
+            <Add option="-Wall" />
+            <Add option="-Wextra" />
+            <Add option="-Wpedantic" />
+        </Compiler>
+        <Unit filename="email_validator.cpp" />
+        <Unit filename="email_validator.hpp" />
+        <Unit filename="tests.cpp" />
+    </Project>
+</CodeBlocks_project_file>

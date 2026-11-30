@@ -20,3 +20,7 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror email_validator.cpp tests.cpp -o
 - `undefined reference to isValidEmail` أو `undefined reference to main`: جرى بناء ملف واحد. افتح مجلد المشروع بالكامل واضغط **Ctrl+Shift+B**. زر تشغيل الملف المفتوح قد يبني ملفاً واحداً.
 - `g++ is not recognized` أو `g++ not found`: تأكد أن أمر `g++ --version` يعمل من طرفية VS Code.
 - بعد التشغيل الناجح تظهر النتيجة `21 passed, 0 failed`.
+
+## التشغيل في Code::Blocks
+
+فك ضغط المشروع وافتح ملف `Mentcare.cbp` من **File → Open**. اضغط **F9** لاختيار **Build and Run** وبناء الملفين معاً باستخدام GNU GCC Compiler. تظهر النتيجة `21 passed, 0 failed`.

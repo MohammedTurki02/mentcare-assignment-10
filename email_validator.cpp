@@ -1,55 +1,57 @@
 #include "email_validator.hpp"
 
-bool isValidEmail(const char* email)
+namespace {
+bool isAsciiAlphanumeric(char c)
 {
-    if (email == nullptr) {
-        return false;
-    }
+    return (c >= 'a' && c <= 'z') ||
+           (c >= 'A' && c <= 'Z') ||
+           (c >= '0' && c <= '9');
+}
 
-    int localLength = 0;
+bool isValidLocalPart(const char*& cursor)
+{
     char previous = '\0';
-    while (*email != '\0' && *email != '@') {
-        const char c = *email;
-        const bool alphanumeric = (c >= 'a' && c <= 'z') ||
-                                  (c >= 'A' && c <= 'Z') ||
-                                  (c >= '0' && c <= '9');
-        if (!alphanumeric && c != '_' && c != '+' && c != '-' && c != '.') {
+    while (*cursor != '\0' && *cursor != '@') {
+        const char c = *cursor;
+        if (c == '.') {
+            if (previous == '\0' || previous == '.') {
+                return false;
+            }
+        } else if (!isAsciiAlphanumeric(c) && c != '_' && c != '+' && c != '-') {
             return false;
         }
-        if (c == '.' && (localLength == 0 || previous == '.')) {
-            return false;
-        }
-        ++localLength;
         previous = c;
-        ++email;
-    }
-    if (*email != '@' || localLength == 0 || previous == '.') {
-        return false;
+        ++cursor;
     }
 
-    ++email;
+    return *cursor == '@' && previous != '\0' && previous != '.';
+}
+
+bool isValidDomain(const char* cursor)
+{
     bool hasDot = false;
-    bool hasLabelCharacter = false;
-    previous = '\0';
-    while (*email != '\0') {
-        const char c = *email;
-        const bool alphanumeric = (c >= 'a' && c <= 'z') ||
-                                  (c >= 'A' && c <= 'Z') ||
-                                  (c >= '0' && c <= '9');
+    char previous = '\0';
+    while (*cursor != '\0') {
+        const char c = *cursor;
         if (c == '.') {
-            if (!hasLabelCharacter || previous == '-') {
+            if (!isAsciiAlphanumeric(previous)) {
                 return false;
             }
             hasDot = true;
-            hasLabelCharacter = false;
-        } else {
-            if (!alphanumeric && !(c == '-' && hasLabelCharacter)) {
+        } else if (!isAsciiAlphanumeric(c)) {
+            if (c != '-' || previous == '\0' || previous == '.') {
                 return false;
             }
-            hasLabelCharacter = true;
         }
         previous = c;
-        ++email;
+        ++cursor;
     }
-    return hasDot && hasLabelCharacter && previous != '-';
+
+    return hasDot && isAsciiAlphanumeric(previous);
+}
+}
+
+bool isValidEmail(const char* email)
+{
+    return email != nullptr && isValidLocalPart(email) && isValidDomain(email + 1);
 }

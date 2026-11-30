@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build email tests",
+            "type": "process",
+            "command": "g++",
+            "args": ["-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+                "email_validator.cpp", "tests.cpp", "-o", "email-tests"],
+            "windows": {
+                "args": ["-std=c++17", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+                    "email_validator.cpp", "tests.cpp", "-o", "email-tests.exe"]
+            },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run email tests",
+            "type": "process",
+            "command": "${workspaceFolder}/email-tests",
+            "windows": { "command": "${workspaceFolder}/email-tests.exe" },
+            "dependsOn": "Build email tests",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        }
+    ]
+}
